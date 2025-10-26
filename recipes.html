@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistani Zaika - 1000+ Traditional Recipes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d35400;
+            --secondary: #e67e22;
+            --accent: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --success: #27ae60;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            direction: rtl;
+        }
+
+        /* Header Styles */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        .language-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .language-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1671&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Recipe Cards */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            position: relative;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .recipe-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .recipe-card:hover .recipe-img {
+            transform: scale(1.05);
+        }
+
+        .recipe-content {
+            padding: 20px;
+        }
+
+        .recipe-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .recipe-description {
+            color: #555;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn-recipe {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-recipe:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Recipe Modal */
+        .modal-content {
+            border-radius: var(--border-radius);
+            border: none;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-bottom: none;
+        }
+
+        .modal-title {
+            font-weight: 600;
+        }
+
+        .recipe-detail-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+
+        .ingredients-list, .instructions-list {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .ingredients-list li, .instructions-list li {
+            margin-bottom: 8px;
+        }
+
+        .language-tabs {
+            margin-bottom: 20px;
+        }
+
+        .language-tab {
+            background: #f1f1f1;
+            border: none;
+            padding: 10px 20px;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            font-weight: 500;
+        }
+
+        .language-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            background: white;
+            padding: 50px 0;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .category-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: white;
+            padding: 50px 0;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .review-rating {
+            color: var(--accent);
+        }
+
+        .review-text {
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Recipe Counter */
+        .counter-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .counter-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer h5 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer h5:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .recipe-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-utensils me-2"></i>Pakistani Zaika
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#recipes">Recipes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reviews">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <button class="btn language-toggle ms-3">
+                    <i class="fas fa-language me-1"></i> Urdu/English
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title fade-in">1000+ Traditional Pakistani Recipes</h1>
+            <p class="hero-subtitle fade-in delay-1">Discover the authentic flavors of Pakistan with our extensive collection of traditional recipes passed down through generations.</p>
+            <button class="btn btn-light btn-lg fade-in delay-2">
+                <i class="fas fa-book-open me-2"></i>Explore Recipes
+            </button>
+        </div>
+    </section>
+
+    <!-- Recipe Counter -->
+    <section class="counter-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="counter-number">1000+</div>
+                    <div class="counter-text">Recipes</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="counter-number">50+</div>
+                    <div class="counter-text">Categories</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="counter-number">10K+</div>
+                    <div class="counter-text">Happy Cooks</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="counter-number">15+</div>
+                    <div class="counter-text">Years Experience</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Recipe Categories</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-drumstick-bite"></i>
+                        </div>
+                        <h3 class="category-title">Main Courses</h3>
+                        <p class="category-count">250+ Recipes</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in delay-1">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-bread-slice"></i>
+                        </div>
+                        <h3 class="category-title">Breads & Roti</h3>
+                        <p class="category-count">80+ Recipes</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in delay-2">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-ice-cream"></i>
+                        </div>
+                        <h3 class="category-title">Desserts</h3>
+                        <p class="category-count">120+ Recipes</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in delay-3">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 class="category-title">Vegetarian</h3>
+                        <p class="category-count">180+ Recipes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-fish"></i>
+                        </div>
+                        <h3 class="category-title">Seafood</h3>
+                        <p class="category-count">90+ Recipes</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in delay-1">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-mortar-pestle"></i>
+                        </div>
+                        <h3 class="category-title">Curries & Gravies</h3>
+                        <p class="category-count">200+ Recipes</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in delay-2">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                        <h3 class="category-title">Festive Specials</h3>
+                        <p class="category-count">70+ Recipes</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in delay-3">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-blender"></i>
+                        </div>
+                        <h3 class="category-title">Beverages</h3>
+                        <p class="category-count">50+ Recipes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipes Section -->
+    <section id="recipes" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Popular Recipes</h2>
+            <div class="row">
+                <!-- Recipe 1 -->
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="recipe-card">
+                        <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=735&q=80" alt="Biryani" class="recipe-img">
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Chicken Biryani</h3>
+                            <div class="recipe-meta">
+                                <span><i class="fas fa-clock me-1"></i> 1 hr 30 min</span>
+                                <span><i class="fas fa-fire me-1"></i> Medium</span>
+                            </div>
+                            <p class="recipe-description">Aromatic basmati rice cooked with tender chicken pieces and a blend of traditional spices.</p>
+                            <button class="btn btn-recipe" data-bs-toggle="modal" data-bs-target="#recipeModal1">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe 2 -->
+                <div class="col-lg-4 col-md-6 fade-in delay-1">
+                    <div class="recipe-card">
+                        <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80" alt="Nihari" class="recipe-img">
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Nihari</h3>
+                            <div class="recipe-meta">
+                                <span><i class="fas fa-clock me-1"></i> 4 hrs</span>
+                                <span><i class="fas fa-fire me-1"></i> Hard</span>
+                            </div>
+                            <p class="recipe-description">Slow-cooked beef shank in a rich and spicy gravy, traditionally served as a breakfast dish.</p>
+                            <button class="btn btn-recipe" data-bs-toggle="modal" data-bs-target="#recipeModal2">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe 3 -->
+                <div class="col-lg-4 col-md-6 fade-in delay-2">
+                    <div class="recipe-card">
+                        <img src="halem.jpg" alt="Haleem" class="recipe-img">
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Haleem</h3>
+                            <div class="recipe-meta">
+                                <span><i class="fas fa-clock me-1"></i> 6 hrs</span>
+                                <span><i class="fas fa-fire me-1"></i> Hard</span>
+                            </div>
+                            <p class="recipe-description">A hearty stew of wheat, barley, lentils and meat, slow-cooked to perfection.</p>
+                            <button class="btn btn-recipe" data-bs-toggle="modal" data-bs-target="#recipeModal3">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe 4 -->
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="recipe-card">
+                        <img src="Seekh Kebabs.jpg" alt="Seekh Kebabs" class="recipe-img">
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Seekh Kebabs</h3>
+                            <div class="recipe-meta">
+                                <span><i class="fas fa-clock me-1"></i> 45 min</span>
+                                <span><i class="fas fa-fire me-1"></i> Medium</span>
+                            </div>
+                            <p class="recipe-description">Minced meat kebabs seasoned with traditional spices and grilled to perfection.</p>
+                            <button class="btn btn-recipe" data-bs-toggle="modal" data-bs-target="#recipeModal4">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe 5 -->
+                <div class="col-lg-4 col-md-6 fade-in delay-1">
+                    <div class="recipe-card">
+                        <img src="chapli kebab.jpg" alt="Chapli Kebab" class="recipe-img">
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Chapli Kebab</h3>
+                            <div class="recipe-meta">
+                                <span><i class="fas fa-clock me-1"></i> 40 min</span>
+                                <span><i class="fas fa-fire me-1"></i> Easy</span>
+                            </div>
+                            <p class="recipe-description">Spiced minced meat patties from Khyber Pakhtunkhwa, famous for their unique flavor.</p>
+                            <button class="btn btn-recipe" data-bs-toggle="modal" data-bs-target="#recipeModal5">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe 6 -->
+                <div class="col-lg-4 col-md-6 fade-in delay-2">
+                    <div class="recipe-card">
+                        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Karahi" class="recipe-img">
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">Chicken Karahi</h3>
+                            <div class="recipe-meta">
+                                <span><i class="fas fa-clock me-1"></i> 50 min</span>
+                                <span><i class="fas fa-fire me-1"></i> Medium</span>
+                            </div>
+                            <p class="recipe-description">A popular curry cooked in a wok-like pan with tomatoes, ginger, and green chilies.</p>
+                            <button class="btn btn-recipe" data-bs-toggle="modal" data-bs-target="#recipeModal6">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <button class="btn btn-primary btn-lg">
+                    <i class="fas fa-book me-2"></i>View All 1000+ Recipes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipe Modals -->
+    <!-- Modal 1 - Chicken Biryani -->
+    <div class="modal fade" id="recipeModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chicken Biryani Recipe</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=735&q=80" alt="Biryani" class="recipe-detail-img">
+                    
+                    <div class="language-tabs">
+                        <button class="btn language-tab active" data-lang="en">English</button>
+                        <button class="btn language-tab" data-lang="ur">Urdu</button>
+                    </div>
+                    
+                    <div id="recipe-content-en">
+                        <h4>Ingredients:</h4>
+                        <ul class="ingredients-list">
+                            <li>2 cups basmati rice</li>
+                            <li>500g chicken, cut into pieces</li>
+                            <li>2 onions, sliced</li>
+                            <li>1 cup yogurt</li>
+                            <li>2 tomatoes, chopped</li>
+                            <li>Whole spices (bay leaves, cinnamon, cardamom, cloves)</li>
+                            <li>Biryani masala</li>
+                            <li>Fresh mint and coriander leaves</li>
+                            <li>Saffron strands soaked in milk</li>
+                            <li>Ghee or oil</li>
+                            <li>Salt to taste</li>
+                        </ul>
+                        
+                        <h4>Instructions:</h4>
+                        <ol class="instructions-list">
+                            <li>Wash and soak rice for 30 minutes.</li>
+                            <li>Heat ghee in a pan and fry onions until golden brown.</li>
+                            <li>Add whole spices and sauté for a minute.</li>
+                            <li>Add chicken pieces and cook until they change color.</li>
+                            <li>Add tomatoes, yogurt, and biryani masala. Cook until oil separates.</li>
+                            <li>In a separate pot, boil rice until 70% cooked.</li>
+                            <li>Layer the rice over the chicken mixture.</li>
+                            <li>Sprinkle mint, coriander, and saffron milk.</li>
+                            <li>Cover and cook on low heat for 20 minutes.</li>
+                            <li>Serve hot with raita.</li>
+                        </ol>
+                    </div>
+                    
+                    <div id="recipe-content-ur" style="display: none;">
+                        <h4 class="urdu-text">اجزاء:</h4>
+                        <ul class="ingredients-list urdu-text">
+                            <li>باسمتی چاول 2 کپ</li>
+                            <li>مرغی 500 گرام</li>
+                            <li>پیاز 2 عدد</li>
+                            <li>دہی 1 کپ</li>
+                            <li>ٹماٹر 2 عدد</li>
+                            <li>مصالحہ جات</li>
+                            <li>بڑی الائچی، دار چینی، لونگ</li>
+                            <li>بریانی مسالہ</li>
+                            <li>پودینہ اور ہرا دھنیا</li>
+                            <li>زعفران</li>
+                            <li>گھی یا تیل</li>
+                            <li>نمک حسب ذائقہ</li>
+                        </ul>
+                        
+                        <h4 class="urdu-text">ترکیب:</h4>
+                        <ol class="instructions-list urdu-text">
+                            <li>چاول دھو کر 30 منٹ کے لیے بھگو دیں۔</li>
+                            <li>گھی گرم کریں اور پیاز سنہری ہونے تک فرائی کریں۔</li>
+                            <li>مصالحہ جات ڈال کر ایک منٹ تک بھونیں۔</li>
+                            <li>مرغی ڈال کر رنگ تبدیل ہونے تک پکائیں۔</li>
+                            <li>ٹماٹر، دہی اور بریانی مسالہ ڈال کر تیل الگ ہونے تک پکائیں۔</li>
+                            <li>الگ پتیلی میں چاول 70 فیصد تک پکائیں۔</li>
+                            <li>چاول مرغی کے مکسچر پر ڈال کر لےئر بنائیں۔</li>
+                            <li>پودینہ، دھنیا اور زعفران چھڑکیں۔</li>
+                            <li>ڈھک کر ہلکی آنچ پر 20 منٹ دم دیں۔</li>
+                            <li>گرم گرم رائتے کے ساتھ پیش کریں۔</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2 - Nihari -->
+    <div class="modal fade" id="recipeModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nihari Recipe</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80" alt="Nihari" class="recipe-detail-img">
+                    
+                    <div class="language-tabs">
+                        <button class="btn language-tab active" data-lang="en">English</button>
+                        <button class="btn language-tab" data-lang="ur">Urdu</button>
+                    </div>
+                    
+                    <div id="recipe-content-en">
+                        <h4>Ingredients:</h4>
+                        <ul class="ingredients-list">
+                            <li>1 kg beef shank with bone</li>
+                            <li>2 onions, sliced</li>
+                            <li>1/2 cup wheat flour</li>
+                            <li>2 tbsp ginger-garlic paste</li>
+                            <li>2 tbsp Nihari masala</li>
+                            <li>1/2 cup oil or ghee</li>
+                            <li>1 tsp turmeric powder</li>
+                            <li>1 tsp red chili powder</li>
+                            <li>Salt to taste</li>
+                            <li>Garnish: ginger juliennes, green chilies, coriander</li>
+                        </ul>
+                        
+                        <h4>Instructions:</h4>
+                        <ol class="instructions-list">
+                            <li>Heat oil in a large pot and fry onions until golden brown.</li>
+                            <li>Add ginger-garlic paste and sauté for 2 minutes.</li>
+                            <li>Add beef shank and cook for 5-7 minutes.</li>
+                            <li>Add Nihari masala, turmeric, red chili powder, and salt.</li>
+                            <li>Add enough water to cover the meat and bring to a boil.</li>
+                            <li>Reduce heat, cover, and simmer for 4-5 hours until meat is tender.</li>
+                            <li>Mix wheat flour with water to make a smooth paste.</li>
+                            <li>Add the paste to the Nihari and cook for another 30 minutes.</li>
+                            <li>Garnish with ginger, green chilies, and coriander.</li>
+                            <li>Serve hot with naan or roti.</li>
+                        </ol>
+                    </div>
+                    
+                    <div id="recipe-content-ur" style="display: none;">
+                        <h4 class="urdu-text">اجزاء:</h4>
+                        <ul class="ingredients-list urdu-text">
+                            <li>بیف شنک 1 کلو</li>
+                            <li>پیاز 2 عدد</li>
+                            <li>گیہوں کا آٹا 1/2 کپ</li>
+                            <li>ادرک لہسن پیسٹ 2 کھانے کے چمچ</li>
+                            <li>نہاری مسالہ 2 کھانے کے چمچ</li>
+                            <li>تیل یا گھی 1/2 کپ</li>
+                            <li>ہلدی پاؤڈر 1 چائے کا چمچ</li>
+                            <li>لال مرچ پاؤڈر 1 چائے کا چمچ</li>
+                            <li>نمک حسب ذائقہ</li>
+                            <li>گارنش: ادرک، ہری مرچ، دھنیا</li>
+                        </ul>
+                        
+                        <h4 class="urdu-text">ترکیب:</h4>
+                        <ol class="instructions-list urdu-text">
+                            <li>تیل گرم کریں اور پیاز سنہری ہونے تک فرائی کریں۔</li>
+                            <li>ادرک لہسن پیسٹ ڈال کر 2 منٹ تک بھونیں۔</li>
+                            <li>بیف شنک ڈال کر 5-7 منٹ تک پکائیں۔</li>
+                            <li>نہاری مسالہ، ہلدی، لال مرچ اور نمک ڈالیں۔</li>
+                            <li>اتنا پانی ڈالیں کہ گوشت ڈوب جائے اور ابال لیں۔</li>
+                            <li>آنچ کم کرکے 4-5 گھنٹے دم پر پکائیں۔</li>
+                            <li>گیہوں کے آٹے کو پانی میں گھول لیں۔</li>
+                            <li>آٹے کا پیسٹ نہاری میں ڈال کر 30 منٹ اور پکائیں۔</li>
+                            <li>ادرک، ہری مرچ اور دھنیا سے گارنش کریں۔</li>
+                            <li>گرم گرم نان یا روٹی کے ساتھ پیش کریں۔</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3 - Haleem -->
+    <div class="modal fade" id="recipeModal3" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Haleem Recipe</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="halem.jpg" alt="halem"  class="recipe-detail-img">
+                    
+                    <div class="language-tabs">
+                        <button class="btn language-tab active" data-lang="en">English</button>
+                        <button class="btn language-tab" data-lang="ur">Urdu</button>
+                    </div>
+                    
+                    <div id="recipe-content-en">
+                        <h4>Ingredients:</h4>
+                        <ul class="ingredients-list">
+                            <li>1 cup wheat, soaked overnight</li>
+                            <li>1/2 cup barley, soaked overnight</li>
+                            <li>1/2 cup mixed lentils (masoor, moong, chana dal)</li>
+                            <li>500g beef or chicken, cubed</li>
+                            <li>2 onions, sliced</li>
+                            <li>2 tbsp ginger-garlic paste</li>
+                            <li>2 tbsp Haleem masala</li>
+                            <li>1/2 cup oil or ghee</li>
+                            <li>1 tsp turmeric powder</li>
+                            <li>Salt to taste</li>
+                            <li>Garnish: fried onions, ginger, lemon, coriander</li>
+                        </ul>
+                        
+                        <h4>Instructions:</h4>
+                        <ol class="instructions-list">
+                            <li>Pressure cook wheat, barley and lentils with 6 cups water for 30 minutes.</li>
+                            <li>In a separate pot, cook meat with ginger-garlic paste until tender.</li>
+                            <li>Heat oil in a large pot and fry onions until golden brown.</li>
+                            <li>Add Haleem masala and sauté for 2 minutes.</li>
+                            <li>Add cooked grains and meat to the pot.</li>
+                            <li>Mash everything together with a wooden spoon until smooth.</li>
+                            <li>Cook on low heat for 2-3 hours, stirring occasionally.</li>
+                            <li>Add water if needed to maintain porridge-like consistency.</li>
+                            <li>Garnish with fried onions, ginger, lemon juice and coriander.</li>
+                            <li>Serve hot with naan or roti.</li>
+                        </ol>
+                    </div>
+                    
+                    <div id="recipe-content-ur" style="display: none;">
+                        <h4 class="urdu-text">اجزاء:</h4>
+                        <ul class="ingredients-list urdu-text">
+                            <li>گیہوں 1 کپ، رات بھر بھگوئیں</li>
+                            <li>جو 1/2 کپ، رات بھر بھگوئیں</li>
+                            <li>مکسڈ دالیں 1/2 کپ</li>
+                            <li>بیف یا مرغی 500 گرام</li>
+                            <li>پیاز 2 عدد</li>
+                            <li>ادرک لہسن پیسٹ 2 کھانے کے چمچ</li>
+                            <li>حلیم مسالہ 2 کھانے کے چمچ</li>
+                            <li>تیل یا گھی 1/2 کپ</li>
+                            <li>ہلدی پاؤڈر 1 چائے کا چمچ</li>
+                            <li>نمک حسب ذائقہ</li>
+                            <li>گارنش: فرائیڈ پیاز، ادرک، لیموں، دھنیا</li>
+                        </ul>
+                        
+                        <h4 class="urdu-text">ترکیب:</h4>
+                        <ol class="instructions-list urdu-text">
+                            <li>گیہوں، جو اور دالیں پریشر ککر میں 30 منٹ پکائیں۔</li>
+                            <li>الگ برتن میں گوشت ادرک لہسن پیسٹ کے ساتھ نرم ہونے تک پکائیں۔</li>
+                            <li>تیل گرم کریں اور پیاز سنہری ہونے تک فرائی کریں۔</li>
+                            <li>حلیم مسالہ ڈال کر 2 منٹ تک بھونیں۔</li>
+                            <li>پکے ہوئے اناج اور گوشت برتن میں ڈالیں۔</li>
+                            <li>لکڑی کے چمچ سے سب کچھ ملا کر پیس لیں۔</li>
+                            <li>ہلکی آنچ پر 2-3 گھنٹے پکائیں، وقتاً فوقتاً ہلاتے رہیں۔</li>
+                            <li>اگر ضرورت ہو تو پانی ڈال کر دلیہ جیسی consistency برقرار رکھیں۔</li>
+                            <li>فرائیڈ پیاز، ادرک، لیموں کا رس اور دھنیا سے گارنش کریں۔</li>
+                            <li>گرم گرم نان یا روٹی کے ساتھ پیش کریں۔</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4 - Seekh Kebabs -->
+    <div class="modal fade" id="recipeModal4" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Seekh Kebab Recipe</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Seekh Kebabs.jpg" alt="Seekh Kebabs" class="recipe-detail-img">
+                    
+                    <div class="language-tabs">
+                        <button class="btn language-tab active" data-lang="en">English</button>
+                        <button class="btn language-tab" data-lang="ur">Urdu</button>
+                    </div>
+                    
+                    <div id="recipe-content-en">
+                        <h4>Ingredients:</h4>
+                        <ul class="ingredients-list">
+                            <li>500g minced beef or lamb</li>
+                            <li>1 onion, finely chopped</li>
+                            <li>2 tbsp besan (gram flour)</li>
+                            <li>1 tbsp ginger-garlic paste</li>
+                            <li>2 green chilies, finely chopped</li>
+                            <li>1/4 cup fresh coriander, chopped</li>
+                            <li>1 tsp garam masala</li>
+                            <li>1 tsp red chili powder</li>
+                            <li>1/2 tsp cumin powder</li>
+                            <li>Salt to taste</li>
+                            <li>Oil for brushing</li>
+                        </ul>
+                        
+                        <h4>Instructions:</h4>
+                        <ol class="instructions-list">
+                            <li>In a large bowl, mix all ingredients except oil.</li>
+                            <li>Knead the mixture for 5-7 minutes until well combined.</li>
+                            <li>Cover and refrigerate for 1-2 hours.</li>
+                            <li>Take small portions and shape them around skewers.</li>
+                            <li>Preheat grill or barbecue to medium heat.</li>
+                            <li>Brush kebabs with oil and grill for 10-12 minutes.</li>
+                            <li>Turn occasionally until cooked through and golden brown.</li>
+                            <li>Brush with more oil if needed during cooking.</li>
+                            <li>Serve hot with mint chutney and onion rings.</li>
+                        </ol>
+                    </div>
+                    
+                    <div id="recipe-content-ur" style="display: none;">
+                        <h4 class="urdu-text">اجزاء:</h4>
+                        <ul class="ingredients-list urdu-text">
+                            <li>قیمہ بیف یا بکرے کا 500 گرام</li>
+                            <li>پیاز 1 عدد، باریک کٹی ہوئی</li>
+                            <li>بیسن 2 کھانے کے چمچ</li>
+                            <li>ادرک لہسن پیسٹ 1 کھانے کا چمچ</li>
+                            <li>ہری مرچ 2 عدد، باریک کٹی ہوئی</li>
+                            <li>تازہ دھنیا 1/4 کپ، کٹا ہوا</li>
+                            <li>گرم مسالہ 1 چائے کا چمچ</li>
+                            <li>لال مرچ پاؤڈر 1 چائے کا چمچ</li>
+                            <li>زیرہ پاؤڈر 1/2 چائے کا چمچ</li>
+                            <li>نمک حسب ذائقہ</li>
+                            <li>تیل برش کرنے کے لیے</li>
+                        </ul>
+                        
+                        <h4 class="urdu-text">ترکیب:</h4>
+                        <ol class="instructions-list urdu-text">
+                            <li>ایک بڑے پیالے میں تیل کے علاوہ تمام اجزاء ملالیں۔</li>
+                            <li>مرکب کو 5-7 منٹ تک اچھی طرح گوندھیں۔</li>
+                            <li>ڈھک کر 1-2 گھنٹے فریج میں رکھیں۔</li>
+                            <li>چھوٹے حصے لیں اور انہیں سیخوں پر شکل دیں۔</li>
+                            <li>گرل یا باربی کیو کو درمیانی آنچ پر پہلے سے گرم کریں۔</li>
+                            <li>کبابوں پر تیل لگا کر 10-12 منٹ تک گرل کریں۔</li>
+                            <li>وقتاً فوقتہ پلٹیں جب تک پک کر سنہری ہوجائیں۔</li>
+                            <li>اگر ضرورت ہو تو پکانے کے دوران مزید تیل لگائیں۔</li>
+                            <li>گرم گرم پودینہ چٹنی اور پیاز کے حلقوں کے ساتھ پیش کریں۔</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5 - Chapli Kebab -->
+    <div class="modal fade" id="recipeModal5" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chapli Kebab Recipe</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="chapli kebab.jpg" alt="Chapli Kebab" class="recipe-detail-img">
+                    
+                    <div class="language-tabs">
+                        <button class="btn language-tab active" data-lang="en">English</button>
+                        <button class="btn language-tab" data-lang="ur">Urdu</button>
+                    </div>
+                    
+                    <div id="recipe-content-en">
+                        <h4>Ingredients:</h4>
+                        <ul class="ingredients-list">
+                            <li>500g minced beef</li>
+                            <li>1 onion, finely chopped</li>
+                            <li>2 tomatoes, deseeded and chopped</li>
+                            <li>2 green chilies, finely chopped</li>
+                            <li>1/4 cup fresh coriander, chopped</li>
+                            <li>1 egg</li>
+                            <li>2 tbsp corn flour</li>
+                            <li>1 tbsp pomegranate seeds (anardana)</li>
+                            <li>1 tsp cumin seeds</li>
+                            <li>1 tsp coriander powder</li>
+                            <li>1 tsp red chili flakes</li>
+                            <li>Salt to taste</li>
+                            <li>Oil for frying</li>
+                        </ul>
+                        
+                        <h4>Instructions:</h4>
+                        <ol class="instructions-list">
+                            <li>In a large bowl, combine all ingredients except oil.</li>
+                            <li>Mix well and knead for 5 minutes until well combined.</li>
+                            <li>Cover and refrigerate for 30 minutes.</li>
+                            <li>Take small portions and shape into flat round patties.</li>
+                            <li>Heat oil in a pan over medium heat.</li>
+                            <li>Fry kebabs for 4-5 minutes on each side until golden brown.</li>
+                            <li>Press gently with spatula while cooking.</li>
+                            <li>Drain on paper towels to remove excess oil.</li>
+                            <li>Serve hot with naan and yogurt dip.</li>
+                        </ol>
+                    </div>
+                    
+                    <div id="recipe-content-ur" style="display: none;">
+                        <h4 class="urdu-text">اجزاء:</h4>
+                        <ul class="ingredients-list urdu-text">
+                            <li>قیمہ بیف 500 گرام</li>
+                            <li>پیاز 1 عدد، باریک کٹی ہوئی</li>
+                            <li>ٹماٹر 2 عدد، بیج نکال کر کٹے ہوئے</li>
+                            <li>ہری مرچ 2 عدد، باریک کٹی ہوئی</li>
+                            <li>تازہ دھنیا 1/4 کپ، کٹا ہوا</li>
+                            <li>انڈا 1 عدد</li>
+                            <li>کارن فلور 2 کھانے کے چمچ</li>
+                            <li>انار دانہ 1 کھانے کا چمچ</li>
+                            <li>زیرہ 1 چائے کا چمچ</li>
+                            <li>دھنیا پاؤڈر 1 چائے کا چمچ</li>
+                            <li>لال مرچ فلکس 1 چائے کا چمچ</li>
+                            <li>نمک حسب ذائقہ</li>
+                            <li>تیل تلنے کے لیے</li>
+                        </ul>
+                        
+                        <h4 class="urdu-text">ترکیب:</h4>
+                        <ol class="instructions-list urdu-text">
+                            <li>ایک بڑے پیالے میں تیل کے علاوہ تمام اجزاء ملالیں۔</li>
+                            <li>اچھی طرح ملا کر 5 منٹ تک گوندھیں۔</li>
+                            <li>ڈھک کر 30 منٹ فریج میں رکھیں۔</li>
+                            <li>چھوٹے حصے لیں اور چپٹے گول پیٹی بنائیں۔</li>
+                            <li>پان میں تیل درمیانی آنچ پر گرم کریں۔</li>
+                            <li>ہر طرف 4-5 منٹ تلے یہاں تک کہ سنہری ہوجائیں۔</li>
+                            <li>پکانے کے دوران ہلکے سے سپیٹولہ سے دبائیں۔</li>
+                            <li>زیادہ تیل نکالنے کے لیے پیپر ٹاول پر نکالیں۔</li>
+                            <li>گرم گرم نان اور دہی ڈپ کے ساتھ پیش کریں۔</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6 - Chicken Karahi -->
+    <div class="modal fade" id="recipeModal6" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chicken Karahi Recipe</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Chicken Karahi" class="recipe-detail-img">
+                    
+                    <div class="language-tabs">
+                        <button class="btn language-tab active" data-lang="en">English</button>
+                        <button class="btn language-tab" data-lang="ur">Urdu</button>
+                    </div>
+                    
+                    <div id="recipe-content-en">
+                        <h4>Ingredients:</h4>
+                        <ul class="ingredients-list">
+                            <li>1 kg chicken, cut into pieces</li>
+                            <li>4 tomatoes, chopped</li>
+                            <li>1 onion, sliced</li>
+                            <li>2 tbsp ginger-garlic paste</li>
+                            <li>4 green chilies, slit</li>
+                            <li>1/4 cup oil or ghee</li>
+                            <li>1 tsp cumin seeds</li>
+                            <li>1 tsp coriander powder</li>
+                            <li>1 tsp red chili powder</li>
+                            <li>1/2 tsp turmeric powder</li>
+                            <li>1 tsp garam masala</li>
+                            <li>Salt to taste</li>
+                            <li>Garnish: ginger juliennes, coriander</li>
+                        </ul>
+                        
+                        <h4>Instructions:</h4>
+                        <ol class="instructions-list">
+                            <li>Heat oil in a karahi or wok.</li>
+                            <li>Add cumin seeds and let them splutter.</li>
+                            <li>Add onions and sauté until translucent.</li>
+                            <li>Add ginger-garlic paste and sauté for 2 minutes.</li>
+                            <li>Add chicken and cook until color changes.</li>
+                            <li>Add tomatoes and all spices except garam masala.</li>
+                            <li>Cook on medium heat until tomatoes are soft and oil separates.</li>
+                            <li>Add 1/2 cup water, cover and cook until chicken is tender.</li>
+                            <li>Add garam masala and green chilies, cook for 2 more minutes.</li>
+                            <li>Garnish with ginger and coriander, serve hot with naan.</li>
+                        </ol>
+                    </div>
+                    
+                    <div id="recipe-content-ur" style="display: none;">
+                        <h4 class="urdu-text">اجزاء:</h4>
+                        <ul class="ingredients-list urdu-text">
+                            <li>مرغی 1 کلو، ٹکڑوں میں کٹی ہوئی</li>
+                            <li>ٹماٹر 4 عدد، کٹے ہوئے</li>
+                            <li>پیاز 1 عدد، کٹی ہوئی</li>
+                            <li>ادرک لہسن پیسٹ 2 کھانے کے چمچ</li>
+                            <li>ہری مرچ 4 عدد، چاک دار</li>
+                            <li>تیل یا گھی 1/4 کپ</li>
+                            <li>زیرہ 1 چائے کا چمچ</li>
+                            <li>دھنیا پاؤڈر 1 چائے کا چمچ</li>
+                            <li>لال مرچ پاؤڈر 1 چائے کا چمچ</li>
+                            <li>ہلدی پاؤڈر 1/2 چائے کا چمچ</li>
+                            <li>گرم مسالہ 1 چائے کا چمچ</li>
+                            <li>نمک حسب ذائقہ</li>
+                            <li>گارنش: ادرک، دھنیا</li>
+                        </ul>
+                        
+                        <h4 class="urdu-text">ترکیب:</h4>
+                        <ol class="instructions-list urdu-text">
+                            <li>کڑاہی میں تیل گرم کریں۔</li>
+                            <li>زیرہ ڈال کر چٹخنے دیں۔</li>
+                            <li>پیاز ڈال کر شفاف ہونے تک بھونیں۔</li>
+                            <li>ادرک لہسن پیسٹ ڈال کر 2 منٹ تک بھونیں۔</li>
+                            <li>مرغی ڈال کر رنگ تبدیل ہونے تک پکائیں۔</li>
+                            <li>ٹماٹر اور گرم مسالہ کے علاوہ تمام مصالحے ڈالیں۔</li>
+                            <li>درمیانی آنچ پر پکائیں جب تک ٹماٹر نرم ہوجائیں اور تیل الگ ہوجائے۔</li>
+                            <li>1/2 کپ پانی ڈال کر ڈھک دیں، مرغی نرم ہونے تک پکائیں۔</li>
+                            <li>گرم مسالہ اور ہری مرچ ڈال کر 2 منٹ اور پکائیں۔</li>
+                            <li>ادرک اور دھنیا سے گارنش کریں، گرم گرم نان کے ساتھ پیش کریں۔</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">Customer Reviews</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Reviewer" class="review-avatar">
+                            <div>
+                                <h5 class="reviewer-name">Ayesha Khan</h5>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"The biryani recipe is exactly like my grandmother used to make. The step-by-step instructions made it so easy to follow!"</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in delay-1">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Reviewer" class="review-avatar">
+                            <div>
+                                <h5 class="reviewer-name">Ahmed Raza</h5>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"I tried the Nihari recipe for Eid breakfast and my family loved it. The Urdu instructions were especially helpful for my mother."</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in delay-2">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Reviewer" class="review-avatar">
+                            <div>
+                                <h5 class="reviewer-name">Fatima Noor</h5>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"The Haleem recipe brought back so many childhood memories. The dual language feature is fantastic for our family!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>About Pakistani Zaika</h5>
+                    <p>We are dedicated to preserving and sharing the rich culinary heritage of Pakistan through authentic recipes passed down through generations.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#recipes">Recipes</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Recipe Categories</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Main Courses</a></li>
+                        <li><a href="#">Appetizers</a></li>
+                        <li><a href="#">Desserts</a></li>
+                        <li><a href="#">Vegetarian</a></li>
+                        <li><a href="#">Festive Specials</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Us</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Gujranwala, Pakistan</li>
+                        <li><i class="fas fa-phone me-2"></i> +92 309 1630337</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@pakistanizaika.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Pakistani Zaika. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Language tabs in modals
+            const languageTabs = document.querySelectorAll('.language-tab');
+            languageTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    const modal = this.closest('.modal');
+                    
+                    // Update active tab
+                    modal.querySelectorAll('.language-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show/hide content
+                    modal.querySelectorAll('[id^="recipe-content-"]').forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    modal.querySelector(`#recipe-content-${lang}`).style.display = 'block';
+                });
+            });
+            
+            // Animation on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
